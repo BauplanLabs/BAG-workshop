@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbarians at the Gate (BAG) — ICLR 2027 Workshop</title>
+  <meta name="description" content="Barbarians at the Gate (BAG): AI for system design and autonomous optimization. A workshop at ICLR 2027 in San Francisco.">
+  <meta property="og:title" content="Barbarians at the Gate (BAG) — ICLR 2027 Workshop">
+  <meta property="og:description" content="Can AI design newer, better, faster, cheaper systems end-to-end? A workshop at ICLR 2027 on AI for system design and autonomous optimization.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  DRAFT. Items still to confirm are marked with "TODO" comments:
+  workshop day and room, OpenReview link, paper template, sponsor logos,
+  headshots, talk titles, and the final panel line-up.
+-->
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>BAG</span> @ ICLR 2027</a>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#dates">Dates</a></li>
+      <li><a href="#cfp">Call for Papers</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#panel">Panel</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#organizers">Organizers</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">ICLR 2027 Workshop</p>
+    <h1>Barbarians at the Gate <span>(BAG)</span></h1>
+    <p class="subtitle">AI for system design and autonomous optimization</p>
+  </div>
+</header>
+
+<main class="layout">
+<div class="content">
+
+<section id="overview">
+  <div>
+    <h2>Overview</h2>
+    <div class="prose">
+      <p class="tldr">Can AI design newer, better, faster, cheaper systems end-to-end? Join researchers and practitioners closing the loop between coding agents, formal verification, and infrastructure.</p>
+
+      <p>AI agents have shown they can optimize a single component. Given a GPU kernel or a query plan, an agent generates a candidate, measures it against an existing evaluator, and uses the result to guide its next attempt. The interface is fixed and the correctness check already exists, so the search stays focused.</p>
+
+      <p>Designing a whole system is harder. Once an agent controls more than one component, its choices depend on each other: a storage layout constrains the join algorithm, which in turn shapes the execution strategy. Correctness also becomes harder to establish. Matching a reference engine on a finite set of test queries does not show that two implementations are equivalent, and a distributed service has to stay consistent under concurrency and failures that no test suite fully covers. Often there is no evaluator to lean on at all, so the agent has to build the specification and the verifier along with the system.</p>
+
+      <p>BAG brings together researchers and practitioners in AI, systems, and formal methods to work on this problem: how to turn human intent into a specification, generate a system that meets it, and establish that the result can be trusted. We welcome work on component optimization, with particular emphasis on building complete systems together with the tools needed to evaluate them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cfp">
+  <div>
+    <h2>Call for Papers</h2>
+    <div class="prose">
+      <p>We invite submissions on the use of AI to design, optimize, and maintain computer systems. We welcome research contributions, vision and position papers, stories from the trenches, and work-in-progress reports. We prioritize unpublished work, substantive extensions of published research, and new analyses that contribute fresh findings or perspectives.</p>
+
+      <h3>Topics of interest</h3>
+      <p>Topics include, but are not limited to:</p>
+      <ul class="topics">
+        <li><strong>Agentic optimization of performance-critical code.</strong> GPU kernels and tensor compiler passes, query optimizers and execution engines, distributed schedulers, congestion control and load balancing, storage layouts and learned indexes, consensus and replication protocols, garbage collectors and memory allocators, serialization and wire formats. We are particularly interested in optimizations that survive beyond a single benchmark.</li>
+        <li><strong>End-to-end system synthesis.</strong> Agents that design and implement novel systems for a stated problem, or generate bespoke on-demand systems for a specific workload, rather than tuning a known baseline. What changes when there is no baseline to hill-climb against?</li>
+        <li><strong>Reliable evaluation loops.</strong> Representative benchmarks, synthesized workloads, simulators, digital twins, formal specifications as reward signals, and methods for detecting reward hacking and benchmark gaming before deployment.</li>
+        <li><strong>Failure modes of AI-designed systems.</strong> Brittleness under workload shift, optimizations that win in microbenchmarks and lose in production, regressions in maintainability or security, and overfitting to the verifier rather than the problem.</li>
+        <li><strong>Process and organization.</strong> Human-in-the-loop and organization-in-the-loop workflows for reviewing, approving, and deploying agent-generated changes; how code review, testing, on-call practice, and incident response need to change when proposing a change is cheap and reviewing it is expensive.</li>
+      </ul>
+      <p>We particularly encourage novel proposals for the more open-ended problems at the intersection of verification and software construction, including specification elicitation, simulator generation, and the joint evolution of implementations and their evaluators.</p>
+
+      <h3>Submission tracks</h3>
+    </div>
+
+    <div class="tracks">
+      <div class="track">
+        <h4>Research papers</h4>
+        <p class="limit">Up to 4 pages, plus references</p>
+        <p>New methods, systems, benchmarks, and empirical results.</p>
+      </div>
+      <div class="track">
+        <h4>Position papers</h4>
+        <p class="limit">Up to 4 pages, plus references</p>
+        <p>Visions, arguments, and perspectives on where the field should go.</p>
+      </div>
+      <div class="track">
+        <h4>Tiny papers</h4>
+        <p class="limit">Up to 2 pages, plus references</p>
+        <p>Late-breaking work in progress, deployment reports, and negative results. This track follows the ICLR workshop guidelines for tiny papers.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h3>Submission instructions</h3>
+      <ul>
+        <!-- TODO: add the OpenReview venue link and a "Submit on OpenReview" button when the portal opens. -->
+        <li>Submissions are made through OpenReview. The submission link will be posted here when the portal opens.</li>
+        <!-- TODO: confirm the template. The proposal does not name one; the ICLR style is the usual choice. -->
+        <li>Papers should be formatted as PDF using the ICLR 2027 LaTeX style.</li>
+        <li>Review is <strong>single-blind</strong>: submissions do not need to be anonymized.</li>
+        <li>Workshop papers are <strong>non-archival</strong>.</li>
+        <li>Accepted papers are presented as posters. A selection will be invited for contributed talks or the tiny-paper speed-run.</li>
+      </ul>
+
+      <h3>Review process</h3>
+      <p>Submissions are reviewed for relevance, clarity, technical quality, novelty, quality of evaluation, and usefulness to the workshop discussion. We explicitly value artifacts, benchmarks, traces, and reusable code.</p>
+      <p>Organizers recuse themselves from reviewer assignment, discussion, and decisions for any submission with which they have a conflict of interest, including any submission with an author from their own organization. Such submissions are handled exclusively by non-conflicted organizers and reviewers.</p>
+
+      <h3>AI usage policy</h3>
+      <p>AI systems may not be listed or serve as authors. Papers in all tracks, including the tiny paper track, must be human-authored and reflect the authors' original thought and analysis. AI assistance with proofreading, wording, and clarity is permitted, but AI-generated manuscripts are not.</p>
+
+      <h3>After acceptance</h3>
+      <p>Accepted papers will be publicly available on OpenReview and listed on this website. Talk recordings will be hosted here after the conference, with speakers' permission.</p>
+      <p>For accepted contributors unable to travel because of visa issues or other exceptional circumstances, we will arrange for posters to be displayed on their behalf and make prerecorded presentations available on this website.</p>
+    </div>
+  </div>
+</section>
+
+<section id="speakers">
+  <div>
+    <h2>Keynote Speakers</h2>
+    <!-- TODO: add talk titles. -->
+    <ul class="people">
+      <li><img class="photo" src="assets/people/ana-klimovic.jpg" alt="" width="104" height="104" loading="lazy"><strong>Ana Klimovic</strong><em>ETH Zurich</em></li>
+      <li><img class="photo" src="assets/people/immanuel-trummer.jpg" alt="" width="104" height="104" loading="lazy"><strong>Immanuel Trummer</strong><em>Cornell University</em></li>
+      <li><img class="photo" src="assets/people/andy-pavlo.jpg" alt="" width="104" height="104" loading="lazy"><strong>Andy Pavlo</strong><em>Carnegie Mellon University</em></li>
+    </ul>
+    <p class="note" style="margin-top:2rem">More speakers and talk titles will be announced ahead of the conference.</p>
+  </div>
+</section>
+
+<section id="panel">
+  <div>
+    <h2>Panelists</h2>
+    <p class="prose">The closing panel brings together model builders, coding-agent platforms, and infrastructure providers to discuss what it takes to move from prototypes to trustworthy deployment: which loops can be automated, which checks need formalization, and where human review remains essential.</p>
+    <ul class="people">
+      <li><img class="photo" src="assets/people/paul-dix.jpg" alt="" width="104" height="104" loading="lazy"><strong>Paul Dix</strong><em>Founder, InfluxDB</em></li>
+      <li><img class="photo" src="assets/people/will-wilson.jpg" alt="" width="104" height="104" loading="lazy"><strong>Will Wilson</strong><em>Founder, Antithesis</em></li>
+      <li><img class="photo" src="assets/people/eno-reyes.jpg" alt="" width="104" height="104" loading="lazy"><strong>Eno Reyes</strong><em>Founder, Factory</em></li>
+      <li><img class="photo" src="assets/people/james-zou.jpg" alt="" width="104" height="104" loading="lazy"><strong>James Zou</strong><em>Stanford University</em></li>
+    </ul>
+    <p class="note" style="margin-top:2rem">The panel is moderated by the organizers and includes audience questions. The final line-up is subject to change.</p>
+  </div>
+</section>
+
+<section id="program">
+  <div>
+    <h2>Program</h2>
+    <p class="note">Tentative schedule. All times are local San Francisco time (PDT). Invited talks and contributed paper presentations include time for questions.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Session</th><th>Details</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="time">09:00–09:10</td><td>Opening remarks</td><td>Introduction by the organizers</td></tr>
+          <tr class="key"><td class="time">09:10–09:40</td><td>Invited talk 1</td><td>Talk and Q&amp;A</td></tr>
+          <tr class="key"><td class="time">09:40–10:10</td><td>Invited talk 2</td><td>Talk and Q&amp;A</td></tr>
+          <tr class="break"><td class="time">10:10–10:30</td><td>Coffee break</td><td>Informal discussion</td></tr>
+          <tr><td class="time">10:30–11:15</td><td>Contributed papers I</td><td>Paper presentations and Q&amp;A</td></tr>
+          <tr><td class="time">11:15–11:45</td><td>Tiny-paper speed-run</td><td>Up to ten 3-minute presentations</td></tr>
+          <tr class="break"><td class="time">11:45–12:45</td><td>Lunch break</td><td>Free time for individual exchange</td></tr>
+          <tr class="key"><td class="time">12:45–13:15</td><td>Invited talk 3</td><td>Talk and Q&amp;A</td></tr>
+          <tr class="key"><td class="time">13:15–13:45</td><td>Invited talk 4</td><td>Talk and Q&amp;A</td></tr>
+          <tr><td class="time">13:45–14:30</td><td>Contributed papers II</td><td>Paper presentations and Q&amp;A</td></tr>
+          <tr class="break"><td class="time">14:30–14:50</td><td>Coffee break</td><td>Informal discussion</td></tr>
+          <tr><td class="time">14:50–15:50</td><td>Poster session</td><td>Discussion with authors across all tracks</td></tr>
+          <tr class="key"><td class="time">15:50–16:50</td><td>Panel</td><td>Moderated discussion and audience Q&amp;A</td></tr>
+          <tr><td class="time">16:50–17:00</td><td>Closing remarks</td><td>Closing by the organizers</td></tr>
+          <tr><td class="time">17:00 onward</td><td>Community reception</td><td>Awards, discussion, and community building</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="organizers">
+  <div>
+    <h2>Organizers</h2>
+    <!-- TODO: link names to home pages. -->
+    <ul class="people">
+      <li><img class="photo" src="assets/people/jacopo-tagliabue.jpg" alt="" width="104" height="104" loading="lazy"><strong>Jacopo Tagliabue</strong><em>Bauplan / New York University</em></li>
+      <li><img class="photo" src="assets/people/federico-bianchi.jpg" alt="" width="104" height="104" loading="lazy"><strong>Federico Bianchi</strong><em>Together AI</em></li>
+      <li><img class="photo" src="assets/people/audrey-cheng.jpg" alt="" width="104" height="104" loading="lazy"><strong>Audrey Cheng</strong><em>OpenAI / Stanford University (incoming)</em></li>
+      <li><img class="photo" src="assets/people/elaine-ang.jpg" alt="" width="104" height="104" loading="lazy"><strong>Elaine Ang</strong><em>Columbia University</em></li>
+      <li><img class="photo" src="assets/people/othmane-abou-amal.jpg" alt="" width="104" height="104" loading="lazy"><strong>Othmane Abou-Amal</strong><em>Datadog</em></li>
+      <li><img class="photo" src="assets/people/carsten-binnig.jpg" alt="" width="104" height="104" loading="lazy"><strong>Carsten Binnig</strong><em>TU Darmstadt</em></li>
+      <li><img class="photo" src="assets/people/ameet-talwalkar.jpg" alt="" width="104" height="104" loading="lazy"><strong>Ameet Talwalkar</strong><em>Datadog / Carnegie Mellon University</em></li>
+    </ul>
+
+    <h3 id="committee" style="margin-top:3rem">Program Committee</h3>
+    <ul class="committee">
+      <li>Heather Miller <span>(Carnegie Mellon University)</span></li>
+      <li>Stephanie Wang <span>(MongoDB)</span></li>
+      <li>Sesh Nalla <span>(Datadog)</span></li>
+      <li>Ciro Greco <span>(Bauplan)</span></li>
+      <li>Eugene Wu <span>(Columbia University)</span></li>
+      <li>Xiangpeng Hao <span>(University of Wisconsin–Madison)</span></li>
+      <li>Mehmet Hamza Erol <span>(Stanford University)</span></li>
+      <li>Paolo Papotti <span>(EURECOM)</span></li>
+      <li>Tony Zhang <span>(Databricks)</span></li>
+      <li>Murat Demirbas <span>(MongoDB)</span></li>
+      <li>Nada Amin <span>(Harvard University)</span></li>
+      <li>Aldrin Montana <span>(Bauplan)</span></li>
+      <li>Tapan Srivastava <span>(University of Chicago)</span></li>
+      <li>Nicole Rose Schneider <span>(University of Maryland)</span></li>
+      <li>Alperen Keleş <span>(University of Maryland)</span></li>
+      <li>Benjamin Wagner <span>(Firebolt)</span></li>
+      <li>Davide Ghilardi <span>(Università degli Studi di Milano-Bicocca)</span></li>
+    </ul>
+    <p class="note" style="margin-top:1rem">The committee will grow with additional members from the AI and systems communities.</p>
+  </div>
+</section>
+
+<section id="sponsors">
+  <div>
+    <h2>Sponsors</h2>
+    <p class="prose">Sponsor funds support student participation and the community reception that closes the workshop.</p>
+    <ul class="sponsors">
+      <li><a href="https://bauplanlabs.com/"><img src="assets/sponsors/bauplan.png" alt="Bauplan" loading="lazy"></a></li>
+      <li><a href="https://www.datadoghq.com/"><img src="assets/sponsors/datadog.png" alt="Datadog" loading="lazy"></a></li>
+      <li><a href="https://www.together.ai/"><img src="assets/sponsors/together-ai.svg" alt="Together AI" loading="lazy"></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div>
+    <h2>Contact</h2>
+    <p class="prose">Questions about the workshop or your submission? Write to Jacopo Tagliabue at <a href="mailto:jacopo.tagliabue@bauplanlabs.com">jacopo.tagliabue@bauplanlabs.com</a>.</p>
+  </div>
+</section>
+
+</div>
+
+<aside class="sidebar" aria-label="Key information">
+
+  <div class="card" id="dates">
+    <h2>At a glance</h2>
+    <dl class="glance">
+      <div class="deadline"><dt>Submission deadline</dt><dd>February 1, 2027 <span>AoE</span></dd></div>
+      <div><dt>Author notification</dt><dd>February 26, 2027 <span>AoE</span></dd></div>
+      <!-- TODO: replace with the assigned day and add the room once ICLR publishes them. -->
+      <div><dt>Workshop</dt><dd>April 29 or 30, 2027 <span>day to be announced</span></dd></div>
+      <div><dt>Place</dt><dd>San Francisco, California <span>at ICLR 2027, in person</span></dd></div>
+    </dl>
+    <a class="button block" href="#cfp">Call for Papers</a>
+    <a class="button ghost block" href="#program">Program details</a>
+    <!-- TODO: add <a class="button block" href="OPENREVIEW_URL">Submit on OpenReview</a> when the portal opens. -->
+    <p class="note">Submission is through OpenReview. The link will be posted here when the portal opens.</p>
+  </div>
+
+  <div class="card">
+    <h2>What to submit</h2>
+    <ul class="mini">
+      <li><strong>Research papers</strong><span>up to 4 pages + references</span></li>
+      <li><strong>Position papers</strong><span>up to 4 pages + references</span></li>
+      <li><strong>Tiny papers</strong><span>up to 2 pages + references</span></li>
+    </ul>
+  </div>
+
+</aside>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Barbarians at the Gate (BAG): AI for system design and autonomous optimization.</p>
+    <p>A workshop at the <a href="https://iclr.cc/Conferences/2027">International Conference on Learning Representations (ICLR) 2027</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
