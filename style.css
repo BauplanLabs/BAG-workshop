@@ -35,6 +35,18 @@ a:hover { color: var(--accent-dark); }
 
 .wrap { max-width: var(--width); margin: 0 auto; padding: 0 1.25rem; }
 
+/* ---------- Announcement strip ---------- */
+
+.announce {
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  background: var(--accent-dark);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 /* ---------- Navigation ---------- */
 
 .nav {
@@ -241,6 +253,7 @@ a:hover { color: var(--accent-dark); }
 }
 
 .card h2::after { display: none; }
+.card h2 .emoji { font-size: 1.6rem; line-height: 1; vertical-align: -0.2em; margin-left: 0.2rem; letter-spacing: 0; }
 .card .note { margin: 0.75rem 0 0; font-size: 0.82rem; }
 
 .glance { margin: 0 0 1rem; }
@@ -373,6 +386,13 @@ tr.key td { font-weight: 600; }
   object-position: 50% 20%;
 }
 
+/* Placeholder for an unannounced person: a silhouette with a question mark, drawn in SVG.
+   The colour is a hard-coded copy of --accent. */
+.people .photo.mystery {
+  border: 1px solid var(--line);
+  background: var(--accent-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232f4466' d='M8 100C10 82 28 73 50 73s40 9 42 27Z'/%3E%3Ccircle cx='50' cy='43' r='25' fill='%232f4466'/%3E%3Ctext x='50' y='56' text-anchor='middle' font-family='Courier New, Courier, monospace' font-weight='700' font-size='40' fill='%23fff'%3E?%3C/text%3E%3C/svg%3E") center / cover no-repeat;
+}
+
 .people strong { display: block; line-height: 1.3; }
 .people em { display: block; margin-top: 0.15rem; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.35; }
 
@@ -389,6 +409,20 @@ tr.key td { font-weight: 600; }
 .committee span { color: var(--ink-soft); }
 
 /* ---------- Sponsors ---------- */
+
+.awards-line { margin-bottom: 0.75rem; font-size: 1.1rem; }
+.awards { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 0.75rem; }
+
+.award {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-dark);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
 
 .sponsors {
   display: flex;
