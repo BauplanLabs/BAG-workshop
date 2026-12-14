@@ -2,13 +2,15 @@
 
 :root {
   --bg: #ffffff;
-  --bg-soft: #f6f4ef;
+  --bg-soft: #f4f5f8;
   --ink: #1d2126;
-  --ink-soft: #555c66;
-  --line: #e2ded5;
-  --accent: #a8401c;
-  --accent-dark: #86310f;
-  --accent-tint: #fbefe8;
+  --ink-soft: #565e6b;
+  --line: #dde1e8;
+  --accent: #2f4466;
+  --accent-dark: #1f2f49;
+  --accent-tint: #eaeef5;
+  --accent-2: #b3323d;       /* second colour, for decoration */
+  --accent-2-dark: #992630;  /* second colour, for text */
   --width: 1120px;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -88,19 +90,47 @@ a:hover { color: var(--accent-dark); }
 /* ---------- Hero ---------- */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-soft);
-  border-bottom: 1px solid var(--line);
-  padding: 4rem 0 3.5rem;
+  padding: 4rem 0 8.5rem;
   text-align: center;
+}
+
+.hero .wrap { position: relative; z-index: 1; }
+
+/* Masonry: faint brick courses that fade out behind the title.
+   The colours inside the SVG data URIs are hard-coded copies of --accent and --accent-2. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cpath d='M0 .5H64M0 16.5H64M.5 0V16M32.5 16V32' fill='none' stroke='%232f4466' stroke-opacity='.16'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 38%, transparent 40%, #000 100%);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 38%, transparent 40%, #000 100%);
+}
+
+/* The gate: a battlement along the bottom edge with an arched gatehouse in the middle. */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='96'%3E%3Cpath fill='%232f4466' fill-rule='evenodd' d='M10 96V22h20V10h20v12h20V10h20v12h20V10h20v12h20V10h20v12h20v74ZM72 96V62a28 28 0 0 1 56 0v34Z'/%3E%3Cpath d='M72 96V62a28 28 0 0 1 56 0v34' fill='none' stroke='%23b3323d' stroke-width='4'/%3E%3Cpath d='M86 96V40M100 96V35M114 96V40' fill='none' stroke='%23b3323d' stroke-width='2' stroke-opacity='.7'/%3E%3C/svg%3E") center bottom no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='30'%3E%3Cpath fill='%232f4466' d='M0 30V0h20v12h20v18Z'/%3E%3C/svg%3E") center bottom repeat-x;
 }
 
 .hero .kicker {
   display: inline-block;
   margin: 0 0 1.25rem;
   padding: 0.25rem 0.8rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-2);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-2-dark);
+  background: #fff;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -253,7 +283,7 @@ h2::after {
   width: 3rem;
   height: 3px;
   margin-top: 0.6rem;
-  background: var(--accent);
+  background: var(--accent-2);
 }
 
 h3 { margin: 2rem 0 0.6rem; font-size: 1.1rem; }
@@ -266,10 +296,12 @@ p { margin: 0 0 1rem; }
 
 .tldr {
   margin: 0 0 1.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--accent);
-  background: var(--accent-tint);
-  font-size: 1.08rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent-dark);
+  text-wrap: pretty;
 }
 
 .topics { padding-left: 1.2rem; }
@@ -309,7 +341,7 @@ tr.key td { font-weight: 600; }
 
 .track { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft); }
 .track h4 { margin: 0; font-size: 1.05rem; }
-.track .limit { margin: 0.15rem 0 0.5rem; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+.track .limit { margin: 0.15rem 0 0.5rem; color: var(--accent-2-dark); font-weight: 600; font-size: 0.9rem; }
 .track p:last-child { margin: 0; font-size: 0.93rem; color: var(--ink-soft); }
 
 /* ---------- People ---------- */
@@ -392,7 +424,7 @@ footer p { margin: 0 0 0.3rem; }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .hero { padding: 2.75rem 0 2.5rem; }
+  .hero { padding: 2.75rem 0 7.5rem; }
   section { padding: 2.5rem 0; }
   .nav .wrap { gap: 1rem; }
 }
