@@ -449,6 +449,8 @@ tr.key td { font-weight: 600; }
   text-decoration: none;
 }
 
+.sponsors + .note { margin: 1.25rem 0 0; }
+
 .sponsors a:hover { border-color: var(--accent); color: var(--accent); }
 .sponsors img { display: block; height: 2.4rem; width: auto; max-width: 11rem; object-fit: contain; }
 
