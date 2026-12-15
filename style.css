@@ -189,6 +189,19 @@ a:hover { color: var(--accent-dark); }
   color: var(--ink-soft);
 }
 
+.alert {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e3b341;
+  border-left-width: 5px;
+  border-radius: 6px;
+  background: #fff8e1;
+  color: #4a3500;
+}
+
+.alert p { margin: 0 0 0.5rem; }
+.alert ul { margin: 0; }
+
 .buttons {
   display: flex;
   flex-wrap: wrap;
